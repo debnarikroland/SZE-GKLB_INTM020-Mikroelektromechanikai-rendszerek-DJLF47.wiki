@@ -194,3 +194,5 @@ void loop()
 A beágyazott redszernek a magja a void loop()-ban található, itt történik minden adat kiértékelése és gyűjtése, majd a megfelelő helykre való eljutattása.
 A 
 ```(client.available())``` függvény azt a célj szolgálja, hogy a program etherneten keresztül fogad adatot, akkor ez a függvény olvassa ki az adatokat és tárolja el későbbi felhasználásra.
+
+Az alatta található if-else if-else részben történik a ciklikusan beálított adatgyűjtés illetve, adat továbbítás és adat kiolvasás. Az i. értéke határozza meg a metódusokat gyakoriságát.
