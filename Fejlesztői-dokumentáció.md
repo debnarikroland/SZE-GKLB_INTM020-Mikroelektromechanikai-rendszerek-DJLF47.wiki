@@ -39,9 +39,9 @@ A mikrovezérlőhöz szükséges még a fizikai kapcsolat, én egy USB porton ke
 - Internet elérés biztosítása
 - Adatok küldése API segítségével
 - Adatok olvasása API sehítségével
-- Mozgás értékelés
+- Mozgás érzékelés, szenzorok olvasása, vezérlés átadás
 
-Internet elérés biztosítása
+### Internet elérés biztosítása
 ```c
 include <Ethernet.h>
 byte mac[] = {  0xAA, 0xBB, 0xCC, 0xDD, 0xEE, 0xAB};
@@ -74,3 +74,123 @@ void setup()
   delay(8000);
 }
 ```
+
+Ebben a részben a mikrovezérlő érzékelő első sorban, hogy rajta található az ethernet shiled vagy sem, majd ezután ellenőrzni, hogy az UTP kábel linkel vagy sem, majd megptóbálja magát a hálózatra regisztrálni az előre beálított IP címmel, ha ez nem sikerül akkor automatikus kér egy DHCP címet  a routertől.
+
+### APIk
+```c
+void httpRequestHomerseklet() {
+  client.stop();
+    if (client.connect(server, 80)) {
+    client.println(url);
+    client.println("Host: www.gklb.intm020.debnarik.com");
+    client.println("User-Agent: arduino-ethernet");
+    client.println("Connection: close");
+    client.println();
+    
+
+    lastConnectionTime = millis();
+  } else {
+    //Serial.println("connection failed");
+    void(* resetFunc) (void) = 0;
+  }
+}
+```
+
+Ebben a részben csatlakozik a mikrovezérlő az adatbázishoz, egy api segítségével, ebben a részben hajtódik végre a POST és a GET utasítás, egy paramétertől függ a függvény lefutása, az url változótol.
+```c
+url = "POST /API/add.php?temp1=" + homerseklet + "&hum1=" + paratartalom + "&move=0 HTTP/1.1";
+url = "POST /API/add.php?temp1=0&hum1=0&move=1 HTTP/1.1";
+```
+Az első url sor egy olyan sort tartalmazz ami már az összegyűjtött adatokat küldi az API-nak ami beregisztrálja az adatbázisba a kapott sorokat.
+
+A második sor az azt regisztrálja, ha mozgást érzékel az érzékelő az érzékenyésgre állított környezetében
+
+### Mozgás érzékelés, szenzorok olvasása, vezérlés átadás
+```c
+void loop() 
+{
+  if (client.available()) {
+    html = "";
+    while(client.available())
+    {
+      char c = client.read();
+      html = html + c;
+      Serial.print(c);
+    }
+  }
+  if(i < 15)
+  {
+    Serial.println("I erteke: " + i);
+    val = digitalRead(30);
+    if(val == HIGH)
+    {
+      i = 49;
+      val = LOW;
+    }
+    if (html.indexOf("nochange") < 0)
+    {
+      if(html.indexOf("hall:on") > 0)
+      {
+        digitalWrite(24, HIGH);
+        Serial.println ("felkapcsolas");
+      }
+      else
+      {
+        digitalWrite(24,LOW);
+        Serial.println ("lekapcsolas");
+      }
+      
+      if(html.indexOf("kitchen:on") > 0)
+      {
+        digitalWrite(26, HIGH);
+        Serial.println ("felkapcsolas");
+      }
+      else
+      {
+        digitalWrite(26,LOW);
+        Serial.println ("lekapcsolas");
+      }
+    
+      if(html.indexOf("bathroom:on") > 0)
+      {
+        digitalWrite(28, HIGH);
+        Serial.println ("felkapcsolas");
+      }
+      else
+      {
+        digitalWrite(28,LOW);
+        Serial.println ("lekapcsolas");
+      }
+    }
+    url ="GET /API/read.php HTTP/1.1";
+    httpRequestHomerseklet();
+    delay(500);
+    i++;
+  }
+  else if (i == 50)
+  {
+    url = "POST /API/add.php?temp1=0&hum1=0&move=1 HTTP/1.1";
+      httpRequestHomerseklet();
+    i = 0;
+  }
+  else
+  {
+    homerseklet = "";
+    paratartalom = "";
+  
+    h = (int) dht.readHumidity();
+    t = (int) dht.readTemperature();
+    
+    homerseklet = String(t);
+    paratartalom = String(h);
+    url = "POST /API/add.php?temp1=" + homerseklet + "&hum1=" + paratartalom + "&move=0 HTTP/1.1";
+      httpRequestHomerseklet();
+    i = 0;
+  }
+}
+```
+
+A beágyazott redszernek a magja a void loop()-ban található, itt történik minden adat kiértékelése és gyűjtése, majd a megfelelő helykre való eljutattása.
+A 
+```(client.available())``` függvény azt a célj szolgálja, hogy a program etherneten keresztül fogad adatot, akkor ez a függvény olvassa ki az adatokat és tárolja el későbbi felhasználásra.
