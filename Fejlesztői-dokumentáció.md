@@ -191,8 +191,16 @@ void loop()
 }
 ```
 
-A beágyazott redszernek a magja a void loop()-ban található, itt történik minden adat kiértékelése és gyűjtése, majd a megfelelő helykre való eljutattása.
+A beágyazott redszernek a magja a void loop()-ban található, itt történik minden adat kiértékelése és gyűjtése, majd a megfelelő helyekre való eljutattása.
 A 
-```(client.available())``` függvény azt a célj szolgálja, hogy a program etherneten keresztül fogad adatot, akkor ez a függvény olvassa ki az adatokat és tárolja el későbbi felhasználásra.
+```(client.available())``` függvény azt a célt szolgálja, hogy ha a program az etherneten shielden keresztül fogad adatot, akkor ez a függvény olvassa ki az adatokat és tárolja el későbbi végrehajtásra.
 
-Az alatta található if-else if-else részben történik a ciklikusan beálított adatgyűjtés illetve, adat továbbítás és adat kiolvasás. Az i. értéke határozza meg a metódusokat gyakoriságát.
+Az alatta található if-else részben történik a ciklikusan beálított adatgyűjtés illetve, adat továbbítás és adat kiolvasás. Az i vátozó értéke határozza meg a metódusokat gyakoriságát. Feltétel telejsülés esetén vagy trigger esetén lefut egy már említett http-post, ami az adatokat továbbítja az adatbázis szervernek, vagy lekér az adatbázisból adatokat.
+
+### Weboldal
+A mikrovezérlőt az [intm020.debnarik.com](http://gklb.intm020.debnarik.com/) címen lehet elérni, ahova egy előre beálított felhasználónév-jelszó párossal lehetséges belépni.
+A weboldalhoz szükséges forráskódok a [webserver](https://github.com/debnarikroland/SZE-GKLB_INTM020-Mikroelektromechanikai-rendszerek-DJLF47/tree/master/webserver) mappa alatt találhatóak.
+
+### Adatbázis
+A feladathoz egy adatbázison belül 5 táblát hoztam létre a felhasználóknak, mozgás érzékelésnek, hőmérsekletnek, páratartalomnak és a vezérlők utolsó módosítitt státuszára.
+Ezek a táblák egyszerű felépítésűek, általában a táblák az id, value és timestamp felépítésűek, természetesen a felhasználókat tároló nem így néz ki.
