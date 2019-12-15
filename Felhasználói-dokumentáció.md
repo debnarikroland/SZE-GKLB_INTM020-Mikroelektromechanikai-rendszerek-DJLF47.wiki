@@ -23,7 +23,7 @@ Ezek után Azrduinonak tápfeszültséget kell biztosítanunk. Majd ha ezzel meg
 
 ### Login
 
-Ezután navigálunk el a számítógépünk/laptopunk vagy számítógépünk segítségével az [intm020.debnarik.com](http://gklb.intm020.debnarik.com/) 
+Ezután navigálunk el a számítógépünk/laptopunk vagy telefonunk segítségével az [intm020.debnarik.com](http://gklb.intm020.debnarik.com/) 
 
 ![login](http://gklb.intm020.debnarik.com/kepek/login.PNG)
 
