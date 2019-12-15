@@ -16,8 +16,8 @@ A felhasználói dokumetáció részletesen ismerteti az eszközök össze szere
 ### Összeszerelés
 Az Arduino Mega2560 mikrvezérlőre tegyük rá a W5100-as ethernet shieldet, ahogyan illeszkedik rá, figyeljünk, hogy a lábak ne görbüljenek el.  
 Ezután kössük az a DHT11-es hőmérőnek az adat lábát az ethernet shield 2-es lábára.  
-Fogjuk meg a PIR szenzorst és annak az adat lábát kössük a Mega2560 30-as lábára.
-Majd a relék adat lábát kössük a 22,24,26,28-as kimenetekre az Arduino Mega-n.  
+Fogjuk meg a PIR szenzorst és annak az adat lábát kössük a Mega2560 32-as lábára.
+Majd a relék adat lábát kössük a 22,24,26,28,30-as kimenetekre az Arduino Mega-n.  
 Ez után szükséges az eszközöknek a maradék lábát megfelelöen feszültség alá helyezni, illetve leföldeni, ha szükséges, akkor az ellenálások beépítése is szükséges.  
 Ezek után Azrduinonak tápfeszültséget kell biztosítanunk. Majd ha ezzel megvagyunk, akkor az ethernet shild RJ45-ös csatlakozójára rá kell dugnunk egy hálózati kábelt.
 
